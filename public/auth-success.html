@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BudgetZ — Signing you in...</title>
+  <style>
+    body{margin:0;background:#0f5540;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;}
+    .card{background:#fff;border-radius:16px;padding:48px;text-align:center;max-width:380px;box-shadow:0 4px 24px rgba(0,0,0,0.12);}
+    .icon{font-size:48px;margin-bottom:16px;}
+    .title{font-size:22px;font-weight:700;color:#1a1a18;margin-bottom:8px;}
+    .sub{color:#6b7280;font-size:14px;}
+    .spinner{width:32px;height:32px;border:3px solid #e0dfd8;border-top-color:#1a7a5e;border-radius:50%;animation:spin 0.8s linear infinite;margin:20px auto 0;}
+    @keyframes spin{to{transform:rotate(360deg);}}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">🎉</div>
+    <div class="title">Signed in successfully!</div>
+    <div class="sub">Taking you to your dashboard...</div>
+    <div class="spinner"></div>
+  </div>
+  <script>
+    // Pick up token and user from URL params (set by Google OAuth callback)
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get('token');
+    const user = params.get('user');
+
+    if (token && user) {
+      localStorage.setItem('bz_token', token);
+      localStorage.setItem('bz_user', user);
+      setTimeout(() => window.location.href = '/dashboard.html', 1200);
+    } else {
+      window.location.href = '/login.html';
+    }
+  </script>
+</body>
+</html>

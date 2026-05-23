@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BudgetZ — Sign Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'DM Sans',sans-serif;min-height:100vh;display:flex;background:#0f5540;}
+    .left{flex:1;display:flex;flex-direction:column;justify-content:center;padding:60px;color:#fff;max-width:480px;}
+    .logo{font-family:'DM Serif Display',serif;font-size:36px;color:#fff;margin-bottom:48px;}
+    .logo span{color:#f0c040;}
+    .tagline{font-size:28px;font-weight:300;line-height:1.4;margin-bottom:20px;opacity:0.95;}
+    .sub{font-size:15px;opacity:0.7;line-height:1.7;}
+    .features{margin-top:40px;display:flex;flex-direction:column;gap:16px;}
+    .feat{display:flex;align-items:center;gap:12px;font-size:14px;opacity:0.85;}
+    .feat-icon{width:36px;height:36px;background:rgba(255,255,255,0.12);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+    .right{flex:1;background:#f5f4f0;display:flex;align-items:center;justify-content:center;padding:40px;}
+    .card{background:#fff;border-radius:20px;padding:44px 40px;width:100%;max-width:440px;box-shadow:0 8px 40px rgba(0,0,0,0.10);}
+    .card-title{font-family:'DM Serif Display',serif;font-size:26px;color:#1a1a18;margin-bottom:6px;}
+    .card-sub{font-size:14px;color:#6b7280;margin-bottom:28px;}
+    .field{margin-bottom:16px;}
+    .field label{display:block;font-size:12px;font-weight:600;color:#4a4a46;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;}
+    .field input{width:100%;padding:12px 16px;border:1.5px solid #e0dfd8;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:15px;color:#1a1a18;background:#fafaf8;outline:none;transition:border-color 0.2s;}
+    .field input:focus{border-color:#1a7a5e;background:#fff;}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+    .btn{width:100%;padding:14px;background:#1a7a5e;color:#fff;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:16px;font-weight:600;cursor:pointer;transition:background 0.2s;margin-top:8px;}
+    .btn:hover{background:#0f5540;}
+    .btn:disabled{background:#a0c4b8;cursor:not-allowed;}
+    .login-link{text-align:center;margin-top:20px;font-size:14px;color:#6b7280;}
+    .login-link a{color:#1a7a5e;font-weight:600;text-decoration:none;}
+    .msg{padding:12px 16px;border-radius:10px;font-size:14px;margin-bottom:16px;display:none;}
+    .msg.success{background:#e6f4f0;color:#0f5540;border:1px solid #b3ddd3;}
+    .msg.error{background:#fdf0ee;color:#c0392b;border:1px solid #f5c2bb;}
+    .password-hint{font-size:11px;color:#9ca3af;margin-top:4px;}
+    @media(max-width:800px){.left{display:none;}.right{background:#0f5540;}.card{max-width:400px;}}
+  </style>
+</head>
+<body>
+  <div class="left">
+    <div class="logo">Budget<span>Z</span></div>
+    <div class="tagline">Take control of your money across every currency.</div>
+    <div class="sub">Track expenses, convert currencies in real-time, and stay on budget — all in one place.</div>
+    <div class="features">
+      <div class="feat"><div class="feat-icon">💱</div>Real-time currency conversion</div>
+      <div class="feat"><div class="feat-icon">📊</div>Smart expense tracking</div>
+      <div class="feat"><div class="feat-icon">📈</div>Visual spending analytics</div>
+      <div class="feat"><div class="feat-icon">💰</div>Monthly budget manager</div>
+    </div>
+  </div>
+  <div class="right">
+    <div class="card">
+      <div class="card-title">Create your account</div>
+      <div class="card-sub">Join BudgetZ and start managing your finances smarter.</div>
+      <div class="msg" id="msg"></div>
+      <div class="row">
+        <div class="field">
+          <label>Full Name</label>
+          <input type="text" id="fullName" placeholder="John Doe" autocomplete="name"/>
+        </div>
+        <div class="field">
+          <label>Phone Number</label>
+          <input type="tel" id="phone" placeholder="+91 98765 43210"/>
+        </div>
+      </div>
+      <div class="field">
+        <label>Email Address</label>
+        <input type="email" id="email" placeholder="john@example.com" autocomplete="email"/>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Min. 6 characters"/>
+        <div class="password-hint">At least 6 characters with letters and numbers</div>
+      </div>
+      <div class="field">
+        <label>Confirm Password</label>
+        <input type="password" id="confirmPassword" placeholder="Re-enter password"/>
+      </div>
+      <button class="btn" id="signupBtn" onclick="handleSignup()">Create Account</button>
+      <div class="login-link">Already have an account? <a href="/login.html">Log in</a></div>
+    </div>
+  </div>
+
+  <script>
+    function showMsg(text, type) {
+      const el = document.getElementById('msg');
+      el.textContent = text;
+      el.className = 'msg ' + type;
+      el.style.display = 'block';
+    }
+
+    async function handleSignup() {
+      const fullName = document.getElementById('fullName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const btn = document.getElementById('signupBtn');
+
+      if (!fullName || !phone || !email || !password || !confirmPassword) {
+        return showMsg('Please fill in all fields.', 'error');
+      }
+      if (password.length < 6) return showMsg('Password must be at least 6 characters.', 'error');
+      if (password !== confirmPassword) return showMsg('Passwords do not match.', 'error');
+
+      btn.disabled = true;
+      btn.textContent = 'Creating account...';
+
+      try {
+        const res = await fetch('/api/auth/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fullName, email, phone, password }),
+        });
+        const data = await res.json();
+        if (data.success) {
+          // Save token and redirect directly to dashboard
+          localStorage.setItem('bz_token', data.token);
+          localStorage.setItem('bz_user', JSON.stringify(data.user));
+          showMsg('Account created! Taking you to your dashboard...', 'success');
+          setTimeout(() => window.location.href = '/dashboard.html', 800);
+        } else {
+          showMsg(data.message, 'error');
+          btn.disabled = false;
+          btn.textContent = 'Create Account';
+        }
+      } catch (e) {
+        showMsg('Network error. Make sure the server is running.', 'error');
+        btn.disabled = false;
+        btn.textContent = 'Create Account';
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') handleSignup();
+    });
+  </script>
+</body>
+</html>

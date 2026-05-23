@@ -1,0 +1,44 @@
+body {
+font-family: Arial;
+background: linear-gradient(to right,#4facfe,#00f2fe);
+margin:0;
+padding:0;
+}
+
+.container {
+width:90%;
+margin:auto;
+text-align:center;
+}
+
+.card {
+background:white;
+padding:20px;
+margin:20px auto;
+width:400px;
+border-radius:10px;
+}
+
+input,select,button {
+width:90%;
+padding:10px;
+margin:10px;
+}
+
+button {
+background:#007bff;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+.dark {
+background:#121212;
+color:white;
+}
+
+@media(max-width:768px){
+.card {
+width:95%;
+}
+}
